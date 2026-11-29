@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KUROFLIX - Anime World</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 16px;
+  background: #10101b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #b58aff;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.hero {
+  margin: 16px;
+  padding: 28px 20px;
+  min-height: 230px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background:
+    linear-gradient(0deg, #090910 0%, #090910aa 45%, transparent 100%),
+    linear-gradient(135deg, #51217c, #15152c 55%, #a34c85);
+}
+
+.hero small {
+  color: #d0aaff;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 35px;
+  margin: 10px 0;
+}
+
+.hero p {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.hero button {
+  margin-top: 16px;
+  width: 125px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #a66aff;
+  color: white;
+  font-weight: bold;
+}
+
+.search {
+  padding: 5px 16px 20px;
+}
+
+.search input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #29293b;
+  outline: none;
+  background: #171725;
+  color: white;
+  font-size: 14px;
+}
+
+.section {
+  margin: 12px 0 28px;
+}
+
+.section h2 {
+  margin: 0 16px 14px;
+  font-size: 19px;
+}
+
+.section h2 span {
+  color: #b58aff;
+}
+
+.anime-row {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 0 16px 12px;
+  scrollbar-width: none;
+}
+
+.anime-row::-webkit-scrollbar {
+  display: none;
+}
+
+.anime-card {
+  flex: 0 0 135px;
+  cursor: pointer;
+}
+
+.poster {
+  height: 185px;
+  border-radius: 12px;
+  display: flex;
+  align-items: end;
+  padding: 12px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  border: 1px solid #ffffff18;
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, #000d);
+  z-index: 1;
+}
+
+.poster strong {
+  position: relative;
+  z-index: 2;
+  font-size: 17px;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px black;
+}
+
+.anime-card h3 {
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.anime-card p {
+  font-size: 11px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.details {
+  display: none;
+  margin: 20px 16px;
+  padding: 20px;
+  background: #171725;
+  border: 1px solid #343044;
+  border-radius: 14px;
+}
+
+.details h2 {
+  color: #c5a0ff;
+  margin-bottom: 10px;
+}
+
+.details p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.details h3 {
+  margin: 20px 0 12px;
+}
+
+.episodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.episodes button {
+  padding: 11px 14px;
+  border: 1px solid #51416c;
+  border-radius: 8px;
+  background: #29213a;
+  color: white;
+}
+
+.close {
+  float: right;
+  border: none;
+  background: none;
+  color: #aaa;
+  font-size: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KURO<span>FLIX</span></div>
+  <div class="menu">ANIME WORLD</div>
+</header>
+
+<section class="hero">
+  <small>FEATURED ANIME</small>
+  <h1>ONE PIECE</h1>
+  <p>Set sail into a world of adventure, friendship and mysteries.</p>
+  <button onclick="showAnime('One Piece')">Explore Anime</button>
+</section>
+
+<div class="search">
+  <input id="search" type="text"
+  placeholder="Search your favourite anime..."
+  oninput="searchAnime()">
+</div>
+
+<div id="animeSections"></div>
+
+<div class="details" id="details">
+  <button class="close" onclick="closeDetails()">✕</button>
+  <h2 id="detailTitle"></h2>
+  <p id="detailDescription"></p>
+  <h3>Episodes</h3>
+  <div class="episodes" id="episodeList"></div>
+</div>
+
+<footer>
+  KUROFLIX © 2026<br>
+  Made for anime fans.
+</footer>
+
+<script>
+const anime = [
+  {
+    name:"One Piece",
+    genre:"Adventure • Action",
+    image:"https://cdn.myanimelist.net/images/anime/1244/138851.jpg",
+    color1:"#e18b38", color2:"#702c22",
+    description:"Follow Luffy and his crew as they explore the Grand Line in search of the legendary One Piece."
+  },
+  {
+    name:"Jujutsu Kaisen",
+    genre:"Action • Supernatural",
+    image:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+    color1:"#512b82", color2:"#111126",
+    description:"Yuji Itadori enters the dangerous world of curses and jujutsu sorcerers."
+  },
+  {
+    name:"Attack on Titan",
+    genre:"Action • Mystery",
+    image:"https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+    color1:"#6e3535", color2:"#171725",
+    description:"Humanity fights for survival behind enormous walls while uncovering dark mysteries."
+  },
+  {
+    name:"Demon Slayer",
+    genre:"Action • Fantasy",
+    image:"https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+    color1:"#27816e", color2:"#172a45",
+    description:"Tanjiro begins a journey to protect humanity and help his sister."
+  },
+  {
+    name:"Solo Leveling",
+    genre:"Action • Fantasy",
+    image:"https://cdn.myanimelist.net/images/anime/1801/142390.jpg",
+    color1:"#31578f", color2:"#101020",
+    description:"Sung Jinwoo discovers a mysterious system that changes his life."
+  },
+  {
+    name:"Blue Lock",
+    genre:"Sports • Drama",
+    image:"https://cdn.myanimelist.net/images/anime/1483/126005.jpg",
+    color1:"#167caa", color2:"#17234c",
+    description:"Young football players compete in an intense program to become the world's best striker."
+  },
+  {
+    name:"Naruto",
+    genre:"Adventure • Ninja",
+    image:"https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+    color1:"#c36b25", color2:"#53301f",
+    description:"Naruto dreams of becoming the strongest ninja and earning everyone's respect."
+  },
+  {
+    name:"Vinland Saga",
+    genre:"Historical • Adventure",
+    image:"https://cdn.myanimelist.net/images/anime/1500/103005.jpg",
+    color1:"#77714b", color2:"#28251d",
+    description:"A historical journey through war, revenge and the search for a better life."
+  },
+  {
+    name:"Death Note",
+    genre:"Mystery • Thriller",
+    image:"https://cdn.myanimelist.net/images/anime/9/9453.jpg",
+    color1:"#48485d", color2:"#111116",
+    description:"A mysterious notebook gives its owner extraordinary power, leading to a battle of intelligence."
+  },
+  {
+    name:"Spy x Family",
+    genre:"Comedy • Action",
+    image:"https://cdn.myanimelist.net/images/anime/1441/122795.jpg",
+    color1:"#9b7551", color2:"#493d62",
+    description:"A spy, an assassin and a telepath form an unusual family."
+  }
+];
+
+const sections = [
+  {
+    title:"TRENDING NOW",
+    names:["One Piece","Jujutsu Kaisen","Solo Leveling","Demon Slayer","Attack on Titan"]
+  },
+  {
+    title:"POPULAR ANIME",
+    names:["Naruto","Death Note","Blue Lock","Spy x Family","Vinland Saga"]
+  },
+  {
+    title:"ACTION & ADVENTURE",
+    names:["Attack on Titan","One Piece","Solo Leveling","Jujutsu Kaisen","Vinland Saga"]
+  }
+];
+
+function makeCard(a) {
+  return `
+  <div class="anime-card" data-name="${a.name.toLowerCase()}"
+  onclick="showAnime('${a.name}')">
+    <div class="poster" style="--c1:${a.color1};--c2:${a.color2}">
+      <img src="${a.image}" alt="${a.name} poster"
+      onerror="this.style.display='none'">
+      <strong>${a.name}</strong>
+    </div>
+    <h3>${a.name}</h3>
+    <p>${a.genre}</p>
+  </div>`;
+}
+
+function renderSections() {
+  const container = document.getElementById("animeSections");
+
+  container.innerHTML = sections.map(section => `
+    <section class="section">
+      <h2>${section.title} <span>✦</span></h2>
+      <div class="anime-row">
+        ${section.names.map(name =>
+          makeCard(anime.find(a => a.name === name))
+        ).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+function showAnime(name) {
+  const a = anime.find(x => x.name === name);
+  if (!a) return;
+
+  document.getElementById("details").style.display = "block";
+  document.getElementById("detailTitle").textContent = a.name;
+  document.getElementById("detailDescription").textContent =
+    a.description;
+
+  const list = document.getElementById("episodeList");
+  list.innerHTML = "";
+
+  for (let i = 1; i <= 12; i++) {
+    const button = document.createElement("button");
+    button.textContent = "Episode " + i;
+    button.onclick = () => alert(
+      "Episode playback is not connected yet."
+    );
+    list.appendChild(button);
+  }
+
+  document.getElementById("details").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+function closeDetails() {
+  document.getElementById("details").style.display = "none";
+}
+
+function searchAnime() {
+  const value = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".anime-card").forEach(card => {
+    card.style.display = card.dataset.name.includes(value)
+      ? "block" : "none";
+  });
+}
+
+renderSections();
+</script>
+
+</body>
+</html>

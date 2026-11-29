@@ -1,0 +1,444 @@
+
+/* ==========================
+   KUROFLIX 2.0
+   PREMIUM ANIME DESIGN
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08080e;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+.navbar {
+    min-height: 65px;
+    padding: 14px 5%;
+    background: #101018;
+    border-bottom: 1px solid #252532;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span,
+footer span {
+    color: #a855f7;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #b9b9c8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #c084fc;
+}
+
+.menu-btn {
+    display: none;
+}
+
+/* SEARCH */
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    padding: 22px 5%;
+}
+
+.search-section input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    background: #171722;
+    color: white;
+    border: 1px solid #343447;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-section input:focus {
+    border-color: #a855f7;
+}
+
+.search-section button {
+    padding: 12px 20px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* FEATURED BANNER */
+
+.featured {
+    min-height: 340px;
+    margin: 5px 5% 35px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1px solid #30233e;
+    background:
+        linear-gradient(90deg,
+        #08080e 5%,
+        #08080eea 45%,
+        #08080e44 100%),
+        url("https://image.tmdb.org/t/p/original/8x9iKH8kWA0zdkgNdpAew7OstYe.jpg")
+        center/cover;
+}
+
+.featured-content {
+    max-width: 460px;
+}
+
+.featured-tag {
+    color: #c084fc;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.featured h1 {
+    font-size: 43px;
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.featured .description {
+    color: #d0cfd9;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.featured-info {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.featured-info span {
+    padding: 7px 12px;
+    background: #30213f;
+    color: #dfc0ff;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* PLAY BUTTON */
+
+.play-btn {
+    padding: 11px 18px;
+    background: linear-gradient(120deg, #a855f7, #7028c9);
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.play-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 15px #9333ea77;
+}
+
+/* SECTION HEADINGS */
+
+.anime-section {
+    margin: 38px 0;
+    padding: 0 5%;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.section-heading a {
+    color: #bb86fc;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* HORIZONTAL ANIME ROW */
+
+.anime-row {
+    display: flex;
+    gap: 17px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 5px 2px 20px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.anime-row::-webkit-scrollbar {
+    height: 4px;
+}
+
+.anime-row::-webkit-scrollbar-thumb {
+    background: #8b3dd0;
+    border-radius: 20px;
+}
+
+/* ANIME CARDS */
+
+.anime-card {
+    flex: 0 0 165px;
+    min-width: 165px;
+    background: #14141f;
+    border: 1px solid #29293b;
+    border-radius: 10px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    transition: transform .25s, border-color .25s;
+}
+
+.anime-card:hover {
+    transform: translateY(-6px);
+    border-color: #9945dc;
+}
+
+.poster {
+    width: 100%;
+    height: 225px;
+    display: block;
+    object-fit: cover;
+    background: #242433;
+}
+
+.anime-info {
+    padding: 12px;
+}
+
+.anime-info h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.anime-info p {
+    color: #aaaaba;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
+.anime-info span {
+    color: #c084fc;
+    font-size: 10px;
+    display: block;
+}
+
+.anime-info .play-btn {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 11px;
+}
+
+/* ANIME DETAILS */
+
+.anime-details {
+    margin: 40px 5%;
+    padding: 25px;
+    background: #14141f;
+    border: 1px solid #30233e;
+    border-radius: 12px;
+}
+
+.anime-details h2 {
+    margin-bottom: 12px;
+}
+
+.anime-details p {
+    color: #b5b5c5;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.episode-list {
+    margin-top: 25px;
+}
+
+.episode-list h3 {
+    margin-bottom: 15px;
+}
+
+#episodeContainer {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.episode-btn {
+    min-width: 105px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101018;
+    border-top: 1px solid #29293b;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 45px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #9292a4;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 13px 4%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .search-section {
+        padding: 17px 4%;
+        gap: 7px;
+    }
+
+    .search-section input {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .search-section button {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+
+    .featured {
+        min-height: 280px;
+        margin: 5px 4% 28px;
+        padding: 22px;
+        background-position: center;
+    }
+
+    .featured h1 {
+        font-size: 32px;
+    }
+
+    .featured .description {
+        font-size: 12px;
+    }
+
+    .anime-section {
+        padding: 0 4%;
+        margin: 30px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .anime-row {
+        gap: 13px;
+    }
+
+    .anime-card {
+        flex: 0 0 145px;
+        min-width: 145px;
+    }
+
+    .poster {
+        height: 195px;
+    }
+
+    .anime-info {
+        padding: 10px;
+    }
+
+    .anime-info h3 {
+        font-size: 12px;
+    }
+
+    .anime-details {
+        margin: 30px 4%;
+        padding: 18px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .anime-card {
+        flex-basis: 135px;
+        min-width: 135px;
+    }
+} 
+

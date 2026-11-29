@@ -1,0 +1,208 @@
+
+// ============================
+// KUROFLIX - JAVASCRIPT
+// ============================
+
+// ANIME DATABASE
+
+const animeData = {
+    "One Piece": {
+        genre: "Adventure • Action • Fantasy",
+        episodes: 1000,
+        description: "Follow Luffy and his crew on their journey to find the legendary One Piece."
+    },
+
+    "Jujutsu Kaisen": {
+        genre: "Action • Supernatural",
+        episodes: 47,
+        description: "Yuji Itadori enters the dangerous world of cursed spirits and sorcerers."
+    },
+
+    "Attack on Titan": {
+        genre: "Action • Drama • Mystery",
+        episodes: 87,
+        description: "Humanity fights for survival against mysterious Titans."
+    },
+
+    "Demon Slayer": {
+        genre: "Action • Fantasy",
+        episodes: 63,
+        description: "Tanjiro begins a journey to save his sister and fight demons."
+    },
+
+    "Solo Leveling": {
+        genre: "Action • Fantasy",
+        episodes: 25,
+        description: "Jinwoo rises from the weakest hunter to extraordinary power."
+    },
+
+    "Blue Lock": {
+        genre: "Sports • Drama",
+        episodes: 38,
+        description: "Young football players compete to become the ultimate striker."
+    },
+
+    "Spy x Family": {
+        genre: "Comedy • Action",
+        episodes: 37,
+        description: "A spy creates an unusual family for a secret mission."
+    },
+
+    "Naruto": {
+        genre: "Adventure • Action",
+        episodes: 220,
+        description: "Naruto dreams of becoming the greatest ninja."
+    },
+
+    "Vinland Saga": {
+        genre: "Historical • Action",
+        episodes: 48,
+        description: "Thorfinn's journey through a world of Vikings and conflict."
+    },
+
+    "Death Note": {
+        genre: "Mystery • Thriller",
+        episodes: 37,
+        description: "A mysterious notebook changes the life of Light Yagami."
+    }
+};
+
+
+// SHOW ANIME DETAILS
+
+function showAnime(name) {
+
+    const anime = animeData[name];
+
+    if (!anime) return;
+
+    const details = document.getElementById("animeDetails");
+    const container = document.getElementById("episodeContainer");
+
+    details.querySelector("h2").textContent = name;
+
+    details.querySelector(":scope > p").textContent =
+        anime.description;
+
+    const episodeHeading = container.parentElement.querySelector("h3");
+
+    episodeHeading.textContent =
+        "Episodes (" + anime.episodes + ")";
+
+    container.innerHTML = "";
+
+    const displayCount = Math.min(anime.episodes, 12);
+
+    for (let i = 1; i <= displayCount; i++) {
+
+        const button = document.createElement("button");
+
+        button.textContent = "Episode " + i;
+        button.className = "play-btn episode-btn";
+
+        button.addEventListener("click", function () {
+            alert(
+                name + " - Episode " + i +
+                "\nVideo playback is not connected yet."
+            );
+        });
+
+        container.appendChild(button);
+    }
+
+    details.scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// PLAY BUTTONS
+
+document.querySelectorAll("[data-anime]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const name = this.dataset.anime;
+
+        showAnime(name);
+
+    });
+
+});
+
+
+// ANIME SEARCH
+
+const searchInput = document.getElementById("animeSearch");
+const searchButton = document.getElementById("searchBtn");
+
+function searchAnime() {
+
+    const query = searchInput.value.trim().toLowerCase();
+
+    const cards = document.querySelectorAll(".anime-card");
+
+    let found = false;
+
+    cards.forEach(card => {
+
+        const title = card.dataset.title.toLowerCase();
+
+        if (title.includes(query)) {
+
+            card.style.display = "";
+            found = true;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    if (query === "") {
+
+        cards.forEach(card => {
+            card.style.display = "";
+        });
+
+        return;
+    }
+
+    if (!found) {
+        alert("Anime not found!");
+    }
+}
+
+searchButton.addEventListener("click", searchAnime);
+
+searchInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        searchAnime();
+    }
+
+});
+
+
+// NAVIGATION LINKS
+
+document.querySelectorAll(".navbar nav a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        document.querySelectorAll(".navbar nav a").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+
+    });
+
+});
+
+
+// WEBSITE READY
+
+console.log("KUROFLIX is ready!");
